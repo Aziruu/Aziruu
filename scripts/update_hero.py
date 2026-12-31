@@ -198,7 +198,7 @@ def main():
 
     updated_svg = original_svg
     if bio:
-        formatted_bio = f"“{truncate(bio, 56)}”"
+        formatted_bio = f"“{truncate(bio, 72)}”"
         updated_svg = replace_svg_text(updated_svg, "bio-text", formatted_bio)
         print(f"Synced bio: {formatted_bio}")
 
