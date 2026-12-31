@@ -2,8 +2,8 @@ name: Sync Profile Bio & Status
 
 on:
   schedule:
-    # Runs automatically every hour to keep weather, local time, bio & stats fresh
-    - cron: "0 * * * *"
+    # Runs automatically every 30 minutes to keep weather, local time, bio & stats fresh
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
