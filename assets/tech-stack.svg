@@ -1,0 +1,125 @@
+<svg width="880" height="308" viewBox="0 0 880 308" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="stackDots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="2.2" fill="#d9eeff"/>
+    </pattern>
+    <clipPath id="stackClip">
+      <rect x="6" y="6" width="862" height="290" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .pop { font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; }
+  </style>
+
+  <!-- Outer Hard Shadow -->
+  <rect x="12" y="12" width="862" height="290" rx="18" fill="#24202a"/>
+
+  <g clip-path="url(#stackClip)">
+    <rect x="6" y="6" width="862" height="290" fill="#ffffff"/>
+    <rect x="6" y="6" width="862" height="290" fill="url(#stackDots)" opacity="0.55"/>
+
+    <!-- Section Header Strip -->
+    <g transform="translate(30, 24)">
+      <rect x="3" y="3" width="148" height="30" rx="10" fill="#24202a"/>
+      <rect x="0" y="0" width="148" height="30" rx="10" fill="#2d2838" stroke="#24202a" stroke-width="2.6"/>
+      <text x="74" y="20" text-anchor="middle" class="pop" font-size="13.5" font-weight="900" fill="#ffe07d">Tech Stack</text>
+      <text x="166" y="20" class="pop" font-size="13" font-weight="800" fill="#24202a">Languages, frameworks &amp; tools</text>
+    </g>
+
+    <!-- ROW 1: BACKEND + FRONTEND -->
+    <g transform="translate(30, 74)">
+      <rect x="4" y="4" width="398" height="90" rx="14" fill="#24202a"/>
+      <rect x="0" y="0" width="398" height="90" rx="14" fill="#53a8e8" stroke="#24202a" stroke-width="3"/>
+      <rect x="300" y="12" width="82" height="22" rx="7" fill="#ffe07d" stroke="#24202a" stroke-width="2.2"/>
+      <text x="341" y="27" text-anchor="middle" class="pop" font-size="11" font-weight="900" fill="#24202a">BACKEND</text>
+      <text x="18" y="29" class="pop" font-size="15.5" font-weight="900" fill="#ffffff" stroke="#24202a" stroke-width="1.2" paint-order="stroke">Backend</text>
+
+      <g transform="translate(18, 46)">
+        <rect x="0" y="0" width="54" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="27" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Go</text>
+
+        <rect x="62" y="0" width="58" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="91" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Rust</text>
+
+        <rect x="128" y="0" width="76" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="166" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Laravel</text>
+
+        <rect x="212" y="0" width="56" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="240" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">PHP</text>
+
+        <rect x="276" y="0" width="76" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="314" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Node.js</text>
+      </g>
+    </g>
+
+    <g transform="translate(448, 74)">
+      <rect x="4" y="4" width="398" height="90" rx="14" fill="#24202a"/>
+      <rect x="0" y="0" width="398" height="90" rx="14" fill="#4ab883" stroke="#24202a" stroke-width="3"/>
+      <rect x="292" y="12" width="90" height="22" rx="7" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+      <text x="337" y="27" text-anchor="middle" class="pop" font-size="11" font-weight="900" fill="#24202a">FRONTEND</text>
+      <text x="18" y="29" class="pop" font-size="15.5" font-weight="900" fill="#ffffff" stroke="#24202a" stroke-width="1.2" paint-order="stroke">Frontend</text>
+
+      <g transform="translate(18, 46)">
+        <rect x="0" y="0" width="76" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="38" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Next.js</text>
+
+        <rect x="84" y="0" width="68" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="118" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">React</text>
+
+        <rect x="160" y="0" width="98" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="209" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">TypeScript</text>
+
+        <rect x="266" y="0" width="84" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="308" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Tailwind</text>
+      </g>
+    </g>
+
+    <!-- ROW 2: MOBILE + DEVOPS -->
+    <g transform="translate(30, 184)">
+      <rect x="4" y="4" width="398" height="90" rx="14" fill="#24202a"/>
+      <rect x="0" y="0" width="398" height="90" rx="14" fill="#f0627f" stroke="#24202a" stroke-width="3"/>
+      <rect x="304" y="12" width="78" height="22" rx="7" fill="#ffe07d" stroke="#24202a" stroke-width="2.2"/>
+      <text x="343" y="27" text-anchor="middle" class="pop" font-size="11" font-weight="900" fill="#24202a">MOBILE</text>
+      <text x="18" y="29" class="pop" font-size="15.5" font-weight="900" fill="#ffffff" stroke="#24202a" stroke-width="1.2" paint-order="stroke">Mobile &amp; Others</text>
+
+      <g transform="translate(18, 46)">
+        <rect x="0" y="0" width="76" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="38" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Flutter</text>
+
+        <rect x="84" y="0" width="60" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="114" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Dart</text>
+
+        <rect x="152" y="0" width="72" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="188" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Godot</text>
+
+        <rect x="232" y="0" width="54" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="259" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">C#</text>
+      </g>
+    </g>
+
+    <g transform="translate(448, 184)">
+      <rect x="4" y="4" width="398" height="90" rx="14" fill="#24202a"/>
+      <rect x="0" y="0" width="398" height="90" rx="14" fill="#ffe07d" stroke="#24202a" stroke-width="3"/>
+      <rect x="300" y="12" width="82" height="22" rx="7" fill="#ffbfd3" stroke="#24202a" stroke-width="2.2"/>
+      <text x="341" y="27" text-anchor="middle" class="pop" font-size="11" font-weight="900" fill="#24202a">DEVOPS</text>
+      <text x="18" y="29" class="pop" font-size="15.5" font-weight="900" fill="#24202a">DevOps &amp; Tools</text>
+
+      <g transform="translate(18, 46)">
+        <rect x="0" y="0" width="102" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="51" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Kubernetes</text>
+
+        <rect x="110" y="0" width="76" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="148" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Docker</text>
+
+        <rect x="194" y="0" width="68" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="228" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Linux</text>
+
+        <rect x="270" y="0" width="54" height="28" rx="8" fill="#ffffff" stroke="#24202a" stroke-width="2.2"/>
+        <text x="297" y="19" text-anchor="middle" class="pop" font-size="12.5" font-weight="900" fill="#24202a">Git</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="6" y="6" width="862" height="290" rx="18" stroke="#24202a" stroke-width="3.5"/>
+</svg>

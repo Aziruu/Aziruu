@@ -1,0 +1,42 @@
+name: Sync Profile Bio & Status
+
+on:
+  schedule:
+    # Runs automatically every hour to keep weather, local time, bio & stats fresh
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-hero:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync GitHub bio, status & stats SVGs
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/update_hero.py
+          python scripts/update_stats.py
+
+      - name: Commit & push if changed
+        run: |
+          if ! git diff --quiet assets/hero.svg assets/stats.svg; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/hero.svg assets/stats.svg
+            git commit -m "chore: sync profile bio, status & stats"
+            git push
+          else
+            echo "Profile SVGs are already up to date."
+          fi

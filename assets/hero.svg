@@ -1,0 +1,180 @@
+<svg width="880" height="270" viewBox="0 0 880 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Diagonal pastel sky stripes -->
+    <pattern id="diagStripes" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="20" height="20" fill="#ffffff"/>
+      <rect width="10" height="20" fill="#e6f4ff"/>
+    </pattern>
+
+    <!-- Sky-blue halftone polka dots -->
+    <pattern id="polkaDots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="2.6" fill="#c7e4ff"/>
+    </pattern>
+
+    <!-- Washi tape stripes -->
+    <pattern id="washiPink" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="8" height="8" fill="#ffbfd3"/>
+      <rect width="4" height="8" fill="#ffdce8"/>
+    </pattern>
+    <pattern id="washiYellow" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="8" height="8" fill="#ffe07d"/>
+      <rect width="4" height="8" fill="#fff1bd"/>
+    </pattern>
+
+    <clipPath id="outerClip">
+      <rect x="6" y="6" width="862" height="252" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .pop { font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; }
+    .jp { font-family: 'Yu Gothic', 'Meiryo', 'Segoe UI', sans-serif; }
+
+    @keyframes bobSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(0.75) rotate(15deg); opacity: 0.7; }
+    }
+    @keyframes pawBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .bob { animation: bobSlow 3.2s ease-in-out infinite; }
+    .sp1 { animation: sparklePop 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .sp2 { animation: sparklePop 2.9s ease-in-out infinite 0.8s; transform-box: fill-box; transform-origin: center; }
+    .p1 { animation: pawBounce 2.2s ease-in-out infinite; }
+    .p2 { animation: pawBounce 2.2s ease-in-out infinite 0.35s; }
+    .p3 { animation: pawBounce 2.2s ease-in-out infinite 0.7s; }
+    @keyframes blinkColon {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+    .colon { animation: blinkColon 1s steps(1) infinite; }
+    .digi { font-family: 'Consolas', 'JetBrains Mono', 'Courier New', monospace; }
+  </style>
+
+  <!-- Hard Comic Drop Shadow -->
+  <rect x="12" y="12" width="862" height="252" rx="18" fill="#24202a"/>
+
+  <g clip-path="url(#outerClip)">
+    <rect x="6" y="6" width="862" height="252" fill="url(#diagStripes)"/>
+    <!-- Right Halftone Panel -->
+    <rect x="570" y="6" width="298" height="252" fill="#ffffff"/>
+    <rect x="570" y="6" width="298" height="252" fill="url(#polkaDots)"/>
+    <line x1="570" y1="6" x2="570" y2="258" stroke="#24202a" stroke-width="3"/>
+
+    <!-- Top-Left Washi Tape -->
+    <g transform="translate(22, 10) rotate(-14)">
+      <rect width="74" height="16" fill="url(#washiPink)" stroke="#24202a" stroke-width="2"/>
+    </g>
+
+    <!-- Main Sky-Blue Speech Bubble Header -->
+    <g transform="translate(36, 36)">
+      <rect x="4" y="4" width="504" height="100" rx="16" fill="#24202a"/>
+      <polygon points="444,104 462,104 466,120" fill="#24202a"/>
+      <rect x="0" y="0" width="504" height="100" rx="16" fill="#53a8e8" stroke="#24202a" stroke-width="3.2"/>
+      <polygon points="440,98 458,98 462,114" fill="#53a8e8" stroke="#24202a" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="438" y="92" width="24" height="8" fill="#53a8e8"/>
+
+      <!-- Yellow Corner Pill Tag -->
+      <rect x="18" y="14" width="104" height="22" rx="7" fill="#ffe07d" stroke="#24202a" stroke-width="2.2"/>
+      <text x="70" y="29" text-anchor="middle" class="pop" font-size="11.5" font-weight="900" fill="#24202a">HELLO, I'M</text>
+
+      <!-- Main Name (Centered) -->
+      <text x="252" y="56" text-anchor="middle" class="pop" font-size="42" font-weight="900" fill="#ffffff" stroke="#24202a" stroke-width="2.2" paint-order="stroke">Aziruu</text>
+      <text x="252" y="83" text-anchor="middle" class="pop" font-size="14.5" font-weight="800" fill="#24202a">Nazzril Ibrahim  ·  Software Developer</text>
+    </g>
+
+    <!-- Bottom Quote Card -->
+    <g transform="translate(36, 166)">
+      <rect x="4" y="4" width="504" height="62" rx="14" fill="#24202a"/>
+      <rect x="0" y="0" width="504" height="62" rx="14" fill="#ffffff" stroke="#24202a" stroke-width="3"/>
+      <rect x="14" y="19" width="54" height="24" rx="8" fill="#ffbfd3" stroke="#24202a" stroke-width="2"/>
+      <text x="41" y="35" text-anchor="middle" class="pop" font-size="11" font-weight="900" fill="#24202a">BIO</text>
+      <text id="bio-text" x="80" y="36" class="pop" font-size="13" font-weight="800" fill="#24202a">“Even 1% is fine, as long as I'm better than yesterday.”</text>
+    </g>
+
+    <!-- Right Panel: Top-right washi tape -->
+    <g transform="translate(778, 12) rotate(14)">
+      <rect width="74" height="16" fill="url(#washiYellow)" stroke="#24202a" stroke-width="2"/>
+    </g>
+
+    <!-- Pop-Art Digital Clock & Custom SVG Weather Widget (Indonesia) -->
+    <g transform="translate(604, 34)">
+      <rect x="4" y="4" width="220" height="68" rx="14" fill="#24202a"/>
+      <rect x="0" y="0" width="220" height="68" rx="14" fill="#2d2838" stroke="#24202a" stroke-width="3"/>
+      <!-- Sakura Pink Top Strip -->
+      <rect x="0" y="0" width="220" height="21" rx="11" fill="#ffbfd3" stroke="#24202a" stroke-width="2.4"/>
+      <text x="12" y="14.5" class="pop" font-size="10.5" font-weight="900" fill="#24202a">INDONESIA</text>
+      <text x="208" y="14.5" text-anchor="end" class="pop" font-size="10" font-weight="900" fill="#24202a">WIB</text>
+
+      <!-- Left: Digital Clock -->
+      <text x="56" y="52" text-anchor="middle" class="digi" font-size="24" font-weight="900" fill="#ffe07d" letter-spacing="1">
+        <tspan id="clock-hh">01</tspan><tspan class="colon">:</tspan><tspan id="clock-mm">45</tspan>
+      </text>
+
+      <!-- Subtle Divider -->
+      <line x1="110" y1="28" x2="110" y2="60" stroke="#4a435c" stroke-width="1.5" stroke-dasharray="2 3"/>
+
+      <!-- Right: Custom Vector SVG Weather Icon + Temp/Condition -->
+      <g id="weather-icon" transform="translate(118, 30)">
+        <!-- WEATHER_ICON_START -->
+        <path d="M9 22H25C28.3 22 31 19.5 31 16.4C31 13.5 28.7 11.1 25.8 10.9C24.8 7.5 21.7 5 18 5C13.6 5 10 8.5 10 12.8C7.2 13.2 5 15.6 5 18.4C5 20.4 6.8 22 9 22Z" fill="#e6f4ff" stroke="#24202a" stroke-width="2" stroke-linejoin="round"/>
+        <!-- WEATHER_ICON_END -->
+      </g>
+      <text id="weather-temp" x="184" y="45" text-anchor="middle" class="pop" font-size="15.5" font-weight="900" fill="#ffffff">23°C</text>
+      <text id="weather-cond" x="184" y="59" text-anchor="middle" class="pop" font-size="10" font-weight="800" fill="#b9dcff">Cloudy</text>
+    </g>
+
+    <!-- Dark Slate Status Card -->
+    <g transform="translate(604, 114)">
+      <rect x="4" y="4" width="220" height="72" rx="14" fill="#24202a"/>
+      <rect x="0" y="0" width="220" height="72" rx="14" fill="#2d2838" stroke="#24202a" stroke-width="3"/>
+      <rect x="0" y="0" width="220" height="24" rx="12" fill="#ffe07d" stroke="#24202a" stroke-width="2.5"/>
+      <text x="110" y="16" text-anchor="middle" class="pop" font-size="11.5" font-weight="900" fill="#24202a">STATUS</text>
+      <text id="status-text" x="110" y="53" text-anchor="middle" class="pop" font-size="14" font-weight="800" fill="#ffffff">want to be the greatest.</text>
+    </g>
+
+    <!-- Animated Cat Paws Row (Outer positioned g, inner animated g!) -->
+    <g transform="translate(652, 208)">
+      <g transform="translate(0, 0)">
+        <g class="p1">
+          <ellipse cx="14" cy="18" rx="9" ry="7" fill="#f0627f" stroke="#24202a" stroke-width="2"/>
+          <circle cx="5" cy="9" r="3.4" fill="#f0627f" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="11.5" cy="5.5" r="3.4" fill="#f0627f" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="18.5" cy="5.5" r="3.4" fill="#f0627f" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="24" cy="9" r="3.4" fill="#f0627f" stroke="#24202a" stroke-width="1.8"/>
+        </g>
+      </g>
+      <g transform="translate(46, 0)">
+        <g class="p2">
+          <ellipse cx="14" cy="18" rx="9" ry="7" fill="#ffe07d" stroke="#24202a" stroke-width="2"/>
+          <circle cx="5" cy="9" r="3.4" fill="#ffe07d" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="11.5" cy="5.5" r="3.4" fill="#ffe07d" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="18.5" cy="5.5" r="3.4" fill="#ffe07d" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="24" cy="9" r="3.4" fill="#ffe07d" stroke="#24202a" stroke-width="1.8"/>
+        </g>
+      </g>
+      <g transform="translate(92, 0)">
+        <g class="p3">
+          <ellipse cx="14" cy="18" rx="9" ry="7" fill="#53a8e8" stroke="#24202a" stroke-width="2"/>
+          <circle cx="5" cy="9" r="3.4" fill="#53a8e8" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="11.5" cy="5.5" r="3.4" fill="#53a8e8" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="18.5" cy="5.5" r="3.4" fill="#53a8e8" stroke="#24202a" stroke-width="1.8"/>
+          <circle cx="24" cy="9" r="3.4" fill="#53a8e8" stroke="#24202a" stroke-width="1.8"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Comic Sparkles -->
+    <polygon class="sp1" points="592,36 596,46 606,50 596,54 592,64 588,54 578,50 588,46" fill="#ffe07d" stroke="#24202a" stroke-width="1.8"/>
+    <polygon class="sp2" points="842,102 845,109 852,112 845,115 842,122 839,115 832,112 839,109" fill="#ffbfd3" stroke="#24202a" stroke-width="1.8"/>
+  </g>
+
+  <!-- Crisp Outer Ink Border -->
+  <rect x="6" y="6" width="862" height="252" rx="18" stroke="#24202a" stroke-width="3.5"/>
+</svg>
