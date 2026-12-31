@@ -140,14 +140,14 @@ def smooth_path(points):
 
 def heat_color(cnt: int) -> str:
     if cnt <= 0:
-        return "#3b354a"
+        return "#dfeaf2"
     if cnt <= 2:
-        return "#2c6d8a"
+        return "#9fd8ff"
     if cnt <= 4:
-        return "#3d95cf"
-    if cnt <= 7:
         return "#53a8e8"
-    return "#ffe07d"
+    if cnt <= 7:
+        return "#4ab883"
+    return "#f0627f"
 
 
 def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks: list) -> str:
@@ -173,7 +173,7 @@ def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks
                 if m != last_month and wi < 50:
                     month_labels.append(
                         f'<text x="{wx:.1f}" y="{hm_y0 - 10:.1f}" class="pop" '
-                        f'font-size="9.5" font-weight="700" fill="#9ea8c4">{month_names[m - 1]}</text>'
+                        f'font-size="9.5" font-weight="800" fill="#3a4a5e">{month_names[m - 1]}</text>'
                     )
                     last_month = m
             except Exception:
@@ -192,20 +192,20 @@ def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks
     ]
     day_label_svg = "".join(
         f'<text x="{hm_x0 - 10:.1f}" y="{hm_y0 + di * step_y + 9:.1f}" text-anchor="end" '
-        f'class="pop" font-size="9.5" font-weight="700" fill="#9ea8c4">{lbl}</text>'
+        f'class="pop" font-size="9.5" font-weight="800" fill="#3a4a5e">{lbl}</text>'
         for di, lbl in day_labels
     )
 
-    legend_colors = ["#3b354a", "#2c6d8a", "#3d95cf", "#53a8e8", "#ffe07d"]
+    legend_colors = ["#dfeaf2", "#9fd8ff", "#53a8e8", "#4ab883", "#f0627f"]
     legend_svg = [
-        '<text x="720" y="196" text-anchor="end" class="pop" font-size="9.5" font-weight="700" fill="#9ea8c4">Less</text>'
+        '<text x="720" y="196" text-anchor="end" class="pop" font-size="9.5" font-weight="800" fill="#3a4a5e">Less</text>'
     ]
     for i, col in enumerate(legend_colors):
         legend_svg.append(
-            f'<rect x="{726 + i * 14}" y="187" width="10" height="10" rx="2.4" fill="{col}"/>'
+            f'<rect x="{726 + i * 14}" y="187" width="10" height="10" rx="2.4" fill="{col}" stroke="#24202a" stroke-width="0.8"/>'
         )
     legend_svg.append(
-        '<text x="802" y="196" class="pop" font-size="9.5" font-weight="700" fill="#9ea8c4">More</text>'
+        '<text x="802" y="196" class="pop" font-size="9.5" font-weight="800" fill="#3a4a5e">More</text>'
     )
 
     # --- 2) 31-DAY LINE CHART (generous vertical padding) ---
@@ -233,11 +233,11 @@ def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks
         label_val = int(round(frac * y_max))
         grid_lines.append(
             f'<line x1="{gx0:.1f}" y1="{y:.1f}" x2="{gx1:.1f}" y2="{y:.1f}" '
-            f'stroke="#463f57" stroke-width="1" stroke-dasharray="3 4"/>'
+            f'stroke="#d5d2eb" stroke-width="1" stroke-dasharray="3 4"/>'
         )
         grid_lines.append(
             f'<text x="{gx0 - 10:.1f}" y="{y + 4:.1f}" text-anchor="end" '
-            f'class="pop" font-size="10.5" font-weight="700" fill="#9ea8c4">{label_val}</text>'
+            f'class="pop" font-size="10.5" font-weight="800" fill="#4a4458">{label_val}</text>'
         )
 
     peak_idx = max(range(n), key=lambda i: last_31[i])
@@ -261,12 +261,12 @@ def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks
         x = gx0 + i * dx
         x_ticks.append(
             f'<text x="{x:.1f}" y="{gy_bot + 16:.1f}" text-anchor="middle" '
-            f'class="pop" font-size="10" font-weight="700" fill="#9ea8c4">D{i + 1}</text>'
+            f'class="pop" font-size="10" font-weight="800" fill="#4a4458">D{i + 1}</text>'
         )
     if (n - 1) % 5 != 0:
         x_ticks.append(
             f'<text x="{gx1:.1f}" y="{gy_bot + 16:.1f}" text-anchor="middle" '
-            f'class="pop" font-size="10" font-weight="700" fill="#9ea8c4">D{n}</text>'
+            f'class="pop" font-size="10" font-weight="800" fill="#4a4458">D{n}</text>'
         )
 
     total_fmt = f"{total:,}"
@@ -316,35 +316,35 @@ def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks
       <text x="174" y="20" class="pop" font-size="13" font-weight="800" fill="#24202a">Contributions, heatmap &amp; 31-day activity</text>
     </g>
 
-    <!-- TOP ROW: 3 STAT CARDS -->
+    <!-- TOP ROW: 3 COLORFUL PASTEL STAT CARDS -->
     <g transform="translate(30, 72)">
       <rect x="4" y="4" width="258" height="82" rx="14" fill="#24202a"/>
-      <rect x="0" y="0" width="258" height="82" rx="14" fill="#2d2838" stroke="#24202a" stroke-width="3"/>
+      <rect x="0" y="0" width="258" height="82" rx="14" fill="#e6f4ff" stroke="#24202a" stroke-width="3"/>
       <rect x="0" y="0" width="258" height="24" rx="11" fill="#53a8e8" stroke="#24202a" stroke-width="2.5"/>
       <text x="129" y="16" text-anchor="middle" class="pop" font-size="11.5" font-weight="900" fill="#ffffff">TOTAL CONTRIBUTIONS</text>
-      <text x="129" y="62" text-anchor="middle" class="pop" font-size="28" font-weight="900" fill="#ffffff">{total_fmt}</text>
+      <text x="129" y="62" text-anchor="middle" class="pop" font-size="28" font-weight="900" fill="#1d4f7a">{total_fmt}</text>
     </g>
 
     <g transform="translate(308, 72)">
       <rect x="4" y="4" width="258" height="82" rx="14" fill="#24202a"/>
-      <rect x="0" y="0" width="258" height="82" rx="14" fill="#2d2838" stroke="#24202a" stroke-width="3"/>
+      <rect x="0" y="0" width="258" height="82" rx="14" fill="#fff8db" stroke="#24202a" stroke-width="3"/>
       <rect x="0" y="0" width="258" height="24" rx="11" fill="#ffe07d" stroke="#24202a" stroke-width="2.5"/>
       <text x="129" y="16" text-anchor="middle" class="pop" font-size="11.5" font-weight="900" fill="#24202a">CURRENT STREAK</text>
-      <text x="129" y="62" text-anchor="middle" class="pop" font-size="28" font-weight="900" fill="#ffe07d">{current} <tspan font-size="15" fill="#cbd5e1">{curr_unit}</tspan></text>
+      <text x="129" y="62" text-anchor="middle" class="pop" font-size="28" font-weight="900" fill="#24202a">{current} <tspan font-size="15" fill="#7c5d10">{curr_unit}</tspan></text>
     </g>
 
     <g transform="translate(586, 72)">
       <rect x="4" y="4" width="258" height="82" rx="14" fill="#24202a"/>
-      <rect x="0" y="0" width="258" height="82" rx="14" fill="#2d2838" stroke="#24202a" stroke-width="3"/>
+      <rect x="0" y="0" width="258" height="82" rx="14" fill="#ffeef4" stroke="#24202a" stroke-width="3"/>
       <rect x="0" y="0" width="258" height="24" rx="11" fill="#f0627f" stroke="#24202a" stroke-width="2.5"/>
       <text x="129" y="16" text-anchor="middle" class="pop" font-size="11.5" font-weight="900" fill="#ffffff">LONGEST STREAK</text>
-      <text x="129" y="62" text-anchor="middle" class="pop" font-size="28" font-weight="900" fill="#ffbfd3">{longest} <tspan font-size="15" fill="#cbd5e1">{long_unit}</tspan></text>
+      <text x="129" y="62" text-anchor="middle" class="pop" font-size="28" font-weight="900" fill="#b8294a">{longest} <tspan font-size="15" fill="#6b3446">{long_unit}</tspan></text>
     </g>
 
-    <!-- MIDDLE PANEL: 52-WEEK CONTRIBUTION HEATMAP -->
+    <!-- MIDDLE PANEL: 52-WEEK CONTRIBUTION HEATMAP (Soft Mint Card) -->
     <g>
       <rect x="34" y="178" width="814" height="164" rx="14" fill="#24202a"/>
-      <rect x="30" y="174" width="814" height="164" rx="14" fill="#2d2838" stroke="#24202a" stroke-width="3"/>
+      <rect x="30" y="174" width="814" height="164" rx="14" fill="#f2fbf7" stroke="#24202a" stroke-width="3"/>
       <rect x="46" y="184" width="154" height="20" rx="6" fill="#4ab883" stroke="#24202a" stroke-width="1.8"/>
       <text x="123" y="197.5" text-anchor="middle" class="pop" font-size="10" font-weight="900" fill="#ffffff">CONTRIBUTION GRAPH</text>
 
@@ -354,10 +354,10 @@ def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks
       {"".join(heatmap_rects)}
     </g>
 
-    <!-- BOTTOM PANEL: 31-DAY ACTIVITY LINE CHART -->
+    <!-- BOTTOM PANEL: 31-DAY ACTIVITY LINE CHART (Soft Lavender-Ice Card) -->
     <g>
       <rect x="34" y="366" width="814" height="168" rx="14" fill="#24202a"/>
-      <rect x="30" y="362" width="814" height="168" rx="14" fill="#2d2838" stroke="#24202a" stroke-width="3"/>
+      <rect x="30" y="362" width="814" height="168" rx="14" fill="#f5f3ff" stroke="#24202a" stroke-width="3"/>
       <rect x="46" y="373" width="132" height="20" rx="6" fill="#ffbfd3" stroke="#24202a" stroke-width="1.8"/>
       <text x="112" y="386.5" text-anchor="middle" class="pop" font-size="10" font-weight="900" fill="#24202a">ACTIVITY · LAST 31D</text>
 
