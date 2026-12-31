@@ -33,8 +33,8 @@
     <!-- Section Header Strip -->
     <g transform="translate(30, 24)">
       <rect x="3" y="3" width="148" height="30" rx="10" fill="#24202a"/>
-      <rect x="0" y="0" width="148" height="30" rx="10" fill="#2d2838" stroke="#24202a" stroke-width="2.6"/>
-      <text x="74" y="20" text-anchor="middle" class="pop" font-size="13.5" font-weight="900" fill="#ffe07d">Tech Stack</text>
+      <rect x="0" y="0" width="148" height="30" rx="10" fill="#ffe07d" stroke="#24202a" stroke-width="2.6"/>
+      <text x="74" y="20" text-anchor="middle" class="pop" font-size="13.5" font-weight="900" fill="#24202a">Tech Stack</text>
       <text x="166" y="20" class="pop" font-size="13" font-weight="800" fill="#24202a">Languages, frameworks &amp; tools</text>
     </g>
 

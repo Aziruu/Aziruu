@@ -311,8 +311,8 @@ def render_svg(total: int, current: int, longest: int, last_31: list[int], weeks
     <!-- Section Header -->
     <g transform="translate(30, 24)">
       <rect x="3" y="3" width="156" height="30" rx="10" fill="#24202a"/>
-      <rect x="0" y="0" width="156" height="30" rx="10" fill="#2d2838" stroke="#24202a" stroke-width="2.6"/>
-      <text x="78" y="20" text-anchor="middle" class="pop" font-size="13.5" font-weight="900" fill="#53a8e8">GitHub Stats</text>
+      <rect x="0" y="0" width="156" height="30" rx="10" fill="#53a8e8" stroke="#24202a" stroke-width="2.6"/>
+      <text x="78" y="20" text-anchor="middle" class="pop" font-size="13.5" font-weight="900" fill="#ffffff">GitHub Stats</text>
       <text x="174" y="20" class="pop" font-size="13" font-weight="800" fill="#24202a">Contributions, heatmap &amp; 31-day activity</text>
     </g>
 
