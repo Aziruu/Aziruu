@@ -139,7 +139,7 @@
 
       <!-- Right Readout Pill over Scene -->
       <rect x="136" y="27" width="74" height="34" rx="9" fill="#ffffff" fill-opacity="0.92" stroke="#24202a" stroke-width="2"/>
-      <text id="weather-temp" x="173" y="43" text-anchor="middle" class="pop" font-size="15.5" font-weight="900" fill="#24202a">28°C</text>
+      <text id="weather-temp" x="173" y="43" text-anchor="middle" class="pop" font-size="15.5" font-weight="900" fill="#24202a">24°C</text>
       <text id="weather-cond" x="173" y="56" text-anchor="middle" class="pop" font-size="9.5" font-weight="800" fill="#2b6cb0">Drizzle</text>
 
       <!-- Outer Border Crisp Re-stroke -->
